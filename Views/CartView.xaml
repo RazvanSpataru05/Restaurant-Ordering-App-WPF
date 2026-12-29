@@ -78,7 +78,7 @@
                                                Foreground="#C9A84C"
                                                Margin="0 6 0 0">
                                         <TextBlock.Text>
-                                            <MultiBinding StringFormat="Total: {0} RON">
+                                            <MultiBinding StringFormat="Total: {0:F2} RON">
                                                 <Binding Path="TotalPrice"/>
                                             </MultiBinding>
                                         </TextBlock.Text>
@@ -131,7 +131,7 @@
                 <TextBlock Text="Subtotal" FontFamily="Georgia" Foreground="#888888"/>
                 <TextBlock HorizontalAlignment="Right" FontFamily="Georgia" Foreground="#E0E0E0">
                     <TextBlock.Text>
-                        <MultiBinding StringFormat="{}{0} RON">
+                        <MultiBinding StringFormat="{}{0:F2} RON">
                             <Binding Path="Subtotal"/>
                         </MultiBinding>
                     </TextBlock.Text>
@@ -141,7 +141,7 @@
                 <TextBlock Text="Delivery" FontFamily="Georgia" Foreground="#888888"/>
                 <TextBlock HorizontalAlignment="Right" FontFamily="Georgia" Foreground="#E0E0E0">
                     <TextBlock.Text>
-                        <MultiBinding StringFormat="{}{0} RON">
+                        <MultiBinding StringFormat="{}{0:F2} RON">
                             <Binding Path="DeliveryCost"/>
                         </MultiBinding>
                     </TextBlock.Text>
@@ -151,7 +151,7 @@
                 <TextBlock Text="Discount" FontFamily="Georgia" Foreground="#888888"/>
                 <TextBlock HorizontalAlignment="Right" FontFamily="Georgia" Foreground="#C9A84C">
                     <TextBlock.Text>
-                        <MultiBinding StringFormat="− {0} RON">
+                        <MultiBinding StringFormat="− {0:F2} RON">
                             <Binding Path="DiscountAmount"/>
                         </MultiBinding>
                     </TextBlock.Text>
@@ -164,7 +164,7 @@
                 <TextBlock HorizontalAlignment="Right" FontFamily="Georgia" 
                            FontSize="15" FontWeight="Bold" Foreground="#C9A84C">
                     <TextBlock.Text>
-                        <MultiBinding StringFormat="{}{0} RON">
+                        <MultiBinding StringFormat="{}{0:F2} RON">
                             <Binding Path="Total"/>
                         </MultiBinding>
                     </TextBlock.Text>

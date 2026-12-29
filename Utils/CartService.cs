@@ -51,7 +51,7 @@ namespace RestaurantOrderingApp.Utils
             int alreadyInCart = cartItem?.Quantity ?? 0;
             return totalPortions - alreadyInCart;
         }
-        public int GetAvailablePortions(Menu menu)
+        public int GetAvailablePortions(Menu menu, CartItem? excludeItem = null)
         {
             var menuProducts = _menuBLL.GetMenuProducts(menu.MenuId);
             int minimumPortions = int.MaxValue;
@@ -64,7 +64,7 @@ namespace RestaurantOrderingApp.Utils
                     : 0;
 
                 int usedByMenus = 0;
-                foreach (var cartItem in Items.Where(i => i.Menu != null))
+                foreach (var cartItem in Items.Where(i => i.Menu != null && i != excludeItem))
                 {
                     var menuProductInCart = _menuBLL.GetMenuProducts(cartItem.Menu!.MenuId);
                     var match = menuProductInCart.FirstOrDefault(mp => mp.ProductId == menuProduct.ProductId);

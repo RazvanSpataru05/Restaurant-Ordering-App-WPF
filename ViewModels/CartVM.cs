@@ -165,7 +165,7 @@ namespace RestaurantOrderingApp.ViewModels
             if (cartItem == null) return false;
 
             if (cartItem.Product != null) return cartItem.Quantity < _cartService.GetAvailablePortions(cartItem.Product, cartItem);
-            return cartItem.Quantity < _cartService.GetAvailablePortions(cartItem.Menu!);
+            return cartItem.Quantity < _cartService.GetAvailablePortions(cartItem.Menu!, cartItem);
         }
         private void Decrease(CartItem? cartItem)
         {
