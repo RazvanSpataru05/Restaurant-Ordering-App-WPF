@@ -503,6 +503,16 @@ namespace RestaurantOrderingApp.ViewModels
             if (productDisplay == null) return false;
             return productDisplay.SelectedQuantity > 1;
         }
+        public void Reload()
+        {
+            int page = CurrentPage;
+            InitializeMenu();
+            InitializeAllergens();
+            Search();
+            RefreshAllStatus();
+            CurrentPage = page;
+            RenderCurrentSpread();
+        }
         private void InitializeMenu()
         {
             var allProducts = _productBLL.GetAllProucts();

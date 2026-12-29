@@ -121,7 +121,7 @@
                             Style="{StaticResource MenuAddButtonStyle}">
                         <TextBlock FontFamily="Palatino Linotype" FontSize="11" FontStyle="Italic">
                             <Run Text="✦ Add to Cart · "/>
-                            <Run Text="{Binding CalculatedPrice, StringFormat={}{0:F2}}"/>
+                            <Run Text="{Binding TotalPrice, Mode=OneWay, StringFormat={}{0:F2}}"/>
                         </TextBlock>
                     </Button>
                 </Grid>
@@ -198,7 +198,7 @@
                     Style="{StaticResource MenuAddButtonStyle}">
                         <TextBlock FontFamily="Palatino Linotype" FontSize="10" FontStyle="Italic">
                     <Run Text="✦ Add to Cart · "/>
-                    <Run Text="{Binding TotalPrice, StringFormat={}{0:F2}}"/>
+                    <Run Text="{Binding TotalPrice, Mode=OneWay, StringFormat={}{0:F2}}"/>
                         </TextBlock>
                     </Button>
                 </Grid>

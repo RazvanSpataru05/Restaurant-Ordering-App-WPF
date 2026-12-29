@@ -99,7 +99,7 @@ namespace RestaurantOrderingApp.ViewModels
 
             DateTime estimatedDeliveryTime = GenerateDateTime();
             (int orderId, string orderCode) = _orderBLL.CreateOrder
-                (_currentUserSession.CurrentUser.UserId, estimatedDeliveryTime, Total, _configDeliveryCost);
+                (_currentUserSession.CurrentUser.UserId, estimatedDeliveryTime, Total, DeliveryCost);
             Dictionary<int, decimal> quantitiesToUpdate = [];
 
             foreach (var item in _cartService.Items)
@@ -107,9 +107,15 @@ namespace RestaurantOrderingApp.ViewModels
                 _orderBLL.AddOrderItem(orderId, item.Product?.ProductId, item.Menu?.MenuId, item.Quantity, item.TotalPrice);
                 if (item.Product != null)
                 {
-                    decimal remainingQuantity = item.Product.TotalQuantity - item.Quantity
-                        * _cartService.ParsePortionQuantity(item.Product.PortionQuantity);
-                    quantitiesToUpdate.Add(item.Product.ProductId, remainingQuantity);
+                    decimal used = item.Quantity * _cartService.ParsePortionQuantity(item.Product.PortionQuantity);
+                    if (quantitiesToUpdate.ContainsKey(item.Product.ProductId))
+                    {
+                        quantitiesToUpdate[item.Product.ProductId] -= used;
+                    }
+                    else
+                    {
+                        quantitiesToUpdate.Add(item.Product.ProductId, item.Product.TotalQuantity - used);
+                    }
                 }
                 else if (item.Menu != null)
                 {
@@ -177,7 +183,11 @@ namespace RestaurantOrderingApp.ViewModels
         }
         private void ComputeTotal()
         {
-            if (IsCartEmpty) return;
+            if (IsCartEmpty)
+            {
+                ResetOrderCosts();
+                return;
+            }
 
             Subtotal = _cartService.Items.Sum(i => i.TotalPrice);
             Total = Subtotal;
@@ -225,14 +235,13 @@ namespace RestaurantOrderingApp.ViewModels
                 TotalPrice = Total,
                 Status = "Recorded"
             };
-            ResetOrderCosts();
+            _cartService.Items.Clear();
             _dialogService.ShowOrderConfirmationWindow(orderCode, estimatedDeliveryTime.ToString("HH:mm"));
             _dialogService.ShowOrderHistoryView();
             _dialogService.ShowOrderDetailsWindow(new OrderDisplay { Order = order, Items = orderItems });
         }
         private void ResetOrderCosts()
         {
-            _cartService.Items.Clear();
             Subtotal = 0;
             DeliveryCost = 0;
             Total = 0;

@@ -2,14 +2,12 @@
 using RestaurantOrderingApp.Display;
 using RestaurantOrderingApp.Layers.EntityLayer;
 using System.Collections.ObjectModel;
-using System.Configuration;
 using System.Data;
 
 namespace RestaurantOrderingApp.Layers.DataAccessLayer
 {
     public class MenuDAL
     {
-        private readonly decimal _menuDiscount = Convert.ToDecimal(ConfigurationManager.AppSettings["MenuDiscount"]);
         public ObservableCollection<MenuDisplay> GetAllMenus()
         {
             using SqlConnection con = DALHelper.Connection;
@@ -30,7 +28,7 @@ namespace RestaurantOrderingApp.Layers.DataAccessLayer
                         DiscountPercent = (decimal)reader["DiscountPercent"],
                         ImagePath = reader["ImagePath"] == DBNull.Value ? null : (string)reader["ImagePath"]
                     },
-                    CalculatedPrice = Math.Floor((decimal)reader["CalculatedPrice"] * (1 - _menuDiscount))
+                    CalculatedPrice = Math.Floor((decimal)reader["CalculatedPrice"] * (1 - (decimal)reader["DiscountPercent"] / 100))
                 });
             }
             return result;

@@ -53,6 +53,11 @@ namespace RestaurantOrderingApp.ViewModels
 
             InitializeCommands();
         }
+        private void OpenMenu()
+        {
+            _menuVM.Reload();
+            CurrentView = _menuVM;
+        }
         private void OpenCart()
         {
             CurrentView = _cartVM;
@@ -76,7 +81,7 @@ namespace RestaurantOrderingApp.ViewModels
         }
         private void InitializeCommands()
         {
-            OpenMenuCommand = new(_ => CurrentView = _menuVM);
+            OpenMenuCommand = new(_ => OpenMenu());
             OpenCartCommand = new(_ => OpenCart());
             OpenLogoutCommand = new(_ => _dialogService.ShowLogoutWindow());
             OpenAdminCommand = new(_ => _dialogService.ShowAdminView());

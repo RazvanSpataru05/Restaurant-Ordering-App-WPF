@@ -30,7 +30,7 @@ namespace RestaurantOrderingApp.Layers.DataAccessLayer
                             IsAvailable = (bool)reader["IsAvailable"],
                             CategoryName = (string)reader["CategoryName"],
                             ImagePath = (string)reader["ImagePath"],
-                            Description = (string)reader["Description"]
+                            Description = reader["Description"] == DBNull.Value ? null : (string)reader["Description"]
                         }
                     );
                 }
@@ -113,8 +113,7 @@ namespace RestaurantOrderingApp.Layers.DataAccessLayer
             con.Open();
             try
             {
-                cmd.ExecuteNonQuery();
-                return true;
+                return cmd.ExecuteNonQuery() > 0;
             }
             catch (SqlException)
             {

@@ -163,7 +163,7 @@ namespace RestaurantOrderingApp.Dialog_Service
         public void ShowLogoutWindow()
         {
             var cartService = _serviceProvider.GetRequiredService<CartService>();
-            var vm = new LogoutVM(_serviceProvider.GetRequiredService<IDialogService>());
+            var vm = new LogoutVM(_serviceProvider.GetRequiredService<IDialogService>(), cartService);
             vm.InfoMessage = cartService.Items.Count > 0 ?
                 "You have items in your cart. Are you sure you want to log out? Your cart will be cleared." :
                 "Are you sure you want to log out?";

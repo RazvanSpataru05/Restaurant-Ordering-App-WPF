@@ -4,13 +4,11 @@ using RestaurantOrderingApp.Layers.BusinessLogicLayer;
 using RestaurantOrderingApp.Layers.EntityLayer;
 using RestaurantOrderingApp.Utils;
 using System.Collections.ObjectModel;
-using System.Configuration;
 
 namespace RestaurantOrderingApp.ViewModels
 {
     public class ManageMenuVM : BaseViewModel
     {
-        private readonly decimal _menuDiscount = Convert.ToDecimal(ConfigurationManager.AppSettings["MenuDiscount"]);
         private readonly IDialogService _dialogService;
         private readonly MenuBLL _menuBLL;
         private readonly ProductBLL _productBLL;
@@ -97,7 +95,7 @@ namespace RestaurantOrderingApp.ViewModels
         }
         private void UpdateCalculatedPrice()
         {
-            CalculatedPrice = Math.Floor(Products.Where(p => p.IsSelected).ToList().Sum(p => p.Product.Price) * (1 - _menuDiscount));
+            CalculatedPrice = Math.Floor(Products.Where(p => p.IsSelected).ToList().Sum(p => p.Product.Price) * (1 - SelectedMenu.MenuEntity.DiscountPercent / 100));
         }
     }
 }

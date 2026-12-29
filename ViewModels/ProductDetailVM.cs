@@ -11,7 +11,7 @@ namespace RestaurantOrderingApp.ViewModels
         public string Price { get; set; }
         public string PortionQuantity { get; set; }
         public string ImagePath { get; set; }
-        public string Description { get; set; }
+        public string? Description { get; set; }
         public RelayCommand CloseCommand { get; set; }
 
         public ProductDetailVM(IDialogService dialogService, ProductDisplay productDisplay)

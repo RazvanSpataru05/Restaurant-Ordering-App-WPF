@@ -16,10 +16,12 @@ namespace RestaurantOrderingApp.Display
                 {
                     _selectedQuantity = value;
                     OnPropertyChanged(nameof(SelectedQuantity));
+                    OnPropertyChanged(nameof(TotalPrice));
                 }
             }
         }
         public Product Product { get; set; }
+        public decimal TotalPrice => Product.Price * SelectedQuantity;
         public string? CategoryName { get; set; }
         public bool HasAllergens => Product?.Allergens != null && Product.Allergens.Count > 0;
         public string AllergensText => HasAllergens

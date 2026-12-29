@@ -44,7 +44,9 @@ namespace RestaurantOrderingApp.Utils
         }
         public int GetAvailablePortions(Product product, CartItem? excludeItem = null)
         {
-            int totalPortions = ComputeTotalPortions(product.PortionQuantity, product.TotalQuantity);
+            int usedByMenus = Items.Where(i => i.Menu != null).Sum(i => i.Quantity * _menuBLL.GetMenuProducts(i.Menu!.MenuId)
+                .Where(mp => mp.ProductId == product.ProductId).Sum(mp => ParsePortionQuantity(mp.PortionQuantity)));
+            int totalPortions = ComputeTotalPortions(product.PortionQuantity, Math.Max(0, product.TotalQuantity - usedByMenus));
             var cartItem = Items.FirstOrDefault(p => p.Product?.ProductId == product.ProductId && p != excludeItem);
             int alreadyInCart = cartItem?.Quantity ?? 0;
             return totalPortions - alreadyInCart;

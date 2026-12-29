@@ -15,7 +15,7 @@ namespace RestaurantOrderingApp.Display
         public int SelectedQuantity
         {
             get => _selectedQuantity;
-            set { _selectedQuantity = value; OnPropertyChanged(nameof(SelectedQuantity)); }
+            set { _selectedQuantity = value; OnPropertyChanged(nameof(SelectedQuantity)); OnPropertyChanged(nameof(TotalPrice)); }
         }
         public string? StatusText
         {
